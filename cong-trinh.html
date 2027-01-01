@@ -60,7 +60,7 @@ function item(r){
  (showAlt?'<p class="venue"><em>'+esc(alt)+'</em></p>':'')+
  (auth?'<p class="author">'+esc(auth)+'</p>':'')+
  '<p class="venue">'+esc(join([r.period,field(r,'venue'),r.doi?'DOI '+r.doi:'']))+'</p>'+
- (r.printIssue?'<div class="row links"><a class="chip read" href="doc.html?id='+id+'&amp;lang='+lang+'">'+tr('Đọc bản in','Read journal article')+' →</a><small>'+(id==='SP20'?tr('Toàn văn','Full article'):id==='SP31'?tr('Bìa thư viện · Mục lục tóm lược · Toàn văn','Library cover · Reading guide · Full article'):tr('Bìa · Mục lục · Toàn văn','Cover · Contents · Article'))+'</small></div>':'')+
+ (r.printIssue?'<div class="row links"><a class="chip read" href="doc.html?id='+id+'&amp;lang='+lang+'">'+tr('Đọc bản in','Read journal article')+' →</a><small>'+(id==='SP20'?tr('Toàn văn','Full article'):tr('Bìa · Mục lục · Toàn văn','Cover · Contents · Article'))+'</small></div>':'')+
  (r.pdf?'<div class="row links"><a class="chip read" target="_blank" rel="noopener" href="'+esc(r.pdf)+'">'+tr('Đọc toàn văn · PDF','Read full text · PDF')+'</a>'+link(r.pdf,tr('Tải PDF','Download PDF'),true)+'</div>'+license(r):'')+
  (fileLinks.length?'<div class="row links">'+fileLinks.join('')+'</div>':'')+
  '<div class="extra" id="more-'+id+'" '+(open?'':'hidden')+'>'+(note?'<p>'+esc(note)+'</p>':'')+
