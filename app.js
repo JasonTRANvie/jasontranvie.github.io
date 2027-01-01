@@ -35,7 +35,7 @@
     if (id === active) return;
     active = id;
     links.forEach(a => {
-      if (a.hash === "#" + (id === "analysis" ? "advisory" : id)) a.setAttribute("aria-current", "location");
+      if (a.hash === "#" + (id === "analysis" ? "advisory" : id === "perspective" ? "overview" : id)) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
     });
     languages.forEach(a => a.hash = id === "overview" ? "" : "#" + id);
@@ -45,7 +45,7 @@
     scheduled = true;
   }, {passive:true});
   addEventListener("resize", () => {
-    if (innerWidth > 810) toggleMenu(false);
+    if (innerWidth > 920) toggleMenu(false);
     highlight();
   });
   const stats = all(".chart-switch button");
