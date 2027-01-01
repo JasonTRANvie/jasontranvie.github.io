@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Đọc tạp chí · Trần Văn Hoàng</title><style>
+@font-face{font-family:Inter;src:url(assets/text.woff);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/strong.woff);font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(assets/display.woff);font-weight:600;font-display:swap}
+*{box-sizing:border-box}html{color:#172e3c;background:#e8ede9;font:15px/1.5 Inter,Arial,sans-serif}body,h1,p{margin:0}a,button{color:#09583b}a{text-underline-offset:4px}button,select{min-height:38px;background:white;font:600 14px Inter,Arial,sans-serif;border:1px solid #c6d3ce;border-radius:6px;cursor:pointer;padding:7px 13px}button:hover:not(:disabled){background:#eef7ee}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #dea745;outline-offset:2px}
+header{background:#fff;border-bottom:1px solid #c9d6cf}.bar,main{margin:auto;max-width:1420px;display:flex;gap:22px}.bar{padding:14px 3%;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font:600 25px Cormorant,Georgia,serif;color:#0e1b38}.brand svg{width:34px}.back{font-size:14px}.band{display:flex;align-items:center;gap:16px}
+main{padding:22px 3% 36px;align-items:flex-start}aside{position:sticky;top:14px;background:#fff;width:min(315px,29%);border-top:3px solid #0b6144;padding:22px;max-height:calc(100vh - 30px);overflow:auto}.kicker{font-size:12px;color:#096245;font-weight:600;text-transform:uppercase;letter-spacing:.1em}h1{font:600 clamp(23px,2.1vw,30px)/1.12 Cormorant,Georgia,serif;color:#0d203e;margin:14px 0}#authors{font-size:14px;margin:0 0 9px}#issue,#rights,#credit{font-size:13px;color:#516468}nav{margin:19px 0;border-top:1px solid #dfebe3;padding-top:10px}nav button{display:block;text-align:left;width:100%;border:0;border-radius:4px;margin-top:4px;font-weight:400;padding:10px}nav button[aria-current=true]{background:#e5f0eb;color:#0a5239;font-weight:600}#credit{margin-top:10px}section{min-width:0;flex:1}#controls,.cluster{display:flex;align-items:center;gap:8px}#controls{position:sticky;top:0;z-index:2;justify-content:space-between;flex-wrap:wrap;padding:10px;background:#fff;border:1px solid #d4deda;border-radius:6px;box-shadow:0 3px 10px #12271809}
+select{max-width:235px;color:#122d40;background:white}#counter,#scale{font-size:13px;color:#4b6258;font-variant-numeric:tabular-nums}#counter{margin-left:2px}#view{overflow-x:auto;margin-top:13px;min-height:240px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}canvas{display:block;width:min(100%,870px);margin:0 auto;background:white;box-shadow:0 3px 12px #142e2720;height:auto;pointer-events:none}#state{text-align:center;padding:70px 25px;background:white}#foot{display:flex;justify-content:center;align-items:center;gap:12px;padding-top:16px}#go{background:#0c5a3e;color:#fff}#go:disabled{color:#eaf2ef}#go:hover:not(:disabled){background:#114b34}.hidden,[hidden]{display:none!important}
+@media(max-width:940px){main{display:block;padding:12px 2.4%}aside{position:static;max-height:none;width:100%;padding:14px;margin-bottom:10px}h1{font-size:24px;margin:7px 0}.kicker{font-size:11px}nav{display:flex;gap:4px;margin:10px 0 4px;padding:0;flex-wrap:wrap}nav button{width:auto;font-size:13px;padding:6px 9px}#rights,#credit{font-size:12px}#controls{gap:7px}#fit{display:none}.bar{padding:10px 2.5%}.brand{font-size:21px;gap:7px}.brand svg{width:28px}.band{gap:9px}.back{font-size:13px}}
+@media(max-width:590px){.cluster{gap:5px}button,select{font-size:13px;padding:6px 9px}#controls{padding:6px}#counter,#scale{display:none}#jump{max-width:134px}.brand{font-size:20px}.back{font-size:12px}#rights{margin-top:6px}#view{margin-top:9px}#foot{padding-bottom:19px}}
+@media print{html,body{background:white!important}body>*{display:none!important}body:before{content:'Bản đọc trên màn hình  /  On-screen reading only';font:16px sans-serif;color:#102a23}}
+</style></head>
+<body><header><div class="bar"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="7" fill="#0a5b3a"/><path d="M10 13h17v2h-5v13h16V15h-5v-2h17v2h-5v30h5v2H33v-2h5V31H22v14h5v2H10v-2h5V15h-5z" fill="white"/><path d="M27 51h24v2H27z" fill="#D4AF37"/></svg>
+Trần Văn Hoàng</div><div class="band"><a id="back" class="back"></a><button id="lang"></button></div></div></header>
+<main><aside><div class="kicker" id="hat"></div><h1 id="title"></h1><p id="authors"></p><p id="issue"></p><nav id="sections"></nav><p id="rights"></p><p id="credit"></p></aside>
+<section><div id="controls"><div class="cluster"><button id="prev">←</button><select id="jump"></select><button id="next">→</button><span id="counter"></span></div><div class="cluster"><button id="minus">−</button><span id="scale">100%</span><button id="plus">+</button><button id="fit"></button></div></div>
+<div id="view"><div id="state" role="status"></div><canvas id="page" hidden></canvas></div><div id="foot"><button id="before"></button><button id="go"></button></div></section></main>
+<script>
+'use strict';
+const books=[{"id":"SP27","title":"Thương mại điện tử cấp tỉnh ở Việt Nam: Khác biệt cấu trúc hay biến động nội tỉnh?","authors":"Trần Văn Hoàng, Trần Xuân Lượng","first":48,"last":57,"front":3,"count":13,"issue":"Nghiên cứu Kinh tế · 11 (582) · 2026","source":"Bản đọc từ ấn bản in. Dấu nhận diện được thêm cho trang cá nhân.","enSource":"Reading copy of the printed article. A site watermark has been added."},{"id":"SP23","title":"Ảnh hưởng của ưu đãi thuế thu nhập doanh nghiệp tới tỷ trọng lao động trong giá trị gia tăng của doanh nghiệp nhỏ tại Việt Nam","authors":"Trần Văn Hoàng, Nguyễn Thu Phương","first":16,"last":33,"front":3,"count":21,"issue":"Nghiên cứu Kinh tế · 7 (566) · 2025","source":"Bản đọc từ ấn bản in. Dấu nhận diện được thêm cho trang cá nhân.","enSource":"Reading copy of the printed article. A site watermark has been added."},{"id":"SP21","title":"Đổi mới và sẵn sàng công nghệ của ngành chế biến, chế tạo Việt Nam trước Cách mạng công nghiệp lần thứ tư","authors":"Trần Văn Hoàng, Bùi Quang Tuấn, Trần Đỗ Hải Nam, Nguyễn Ngọc Ly","first":15,"last":30,"front":3,"count":19,"issue":"Nghiên cứu Kinh tế · 3 (562) · 2025","source":"Bản đọc từ ấn bản in. Dấu nhận diện được thêm cho trang cá nhân.","enSource":"Reading copy of the printed article. A site watermark has been added."},{"id":"SP20","title":"Phát triển ngành công nghiệp hỗ trợ trên địa bàn tỉnh Nghệ An trong bối cảnh mới","authors":"Trần Thị Vân Anh, Nguyễn Xuân Thanh, Trần Văn Hoàng","first":40,"last":53,"front":0,"count":14,"issue":"Nghiên cứu Kinh tế · 9 (544) · 2023","source":"Bản lưu gồm trọn bài viết. Chưa có bìa và mục lục của kỳ này.","enSource":"Complete article. The issue cover and contents are unavailable."},{"id":"SP17","title":"Hoạt động nghiên cứu và triển khai của doanh nghiệp Việt Nam","authors":"Bùi Quang Tuấn, Trần Văn Hoàng, Trần Thị Hoa Thơm, Trần Thị Yến","first":3,"last":19,"front":3,"count":20,"issue":"Nghiên cứu Kinh tế · 7 (518) · 2021","source":"Bản đọc từ ấn bản in. Dấu nhận diện được thêm cho trang cá nhân.","enSource":"Reading copy of the printed article. A site watermark has been added."},{"id":"SP11","title":"Năng lực công nghệ và hiệu quả hoạt động của doanh nghiệp nhỏ và vừa Việt Nam","authors":"Nguyễn Chiến Thắng, Trần Văn Hoàng","issue":"Nghiên cứu Kinh tế · 8 (507) · 2020","first":13,"last":22,"front":3,"count":13,"source":"Bản đọc từ ấn bản in. Dấu nhận diện được thêm cho trang cá nhân.","enSource":"Reading copy of the printed article. A site watermark has been added."}], params=new URLSearchParams(location.search),$=s=>document.getElementById(s);
+const id=params.get('id'),book=books.find(x=>x.id===id);
+let en=params.get('lang')==='en',cur=-1,scale=1,cache={},current=0;
+const t=(a,b)=>en?b:a, set=(id,s)=>$(id).textContent=s;
+const clamp=n=>Math.min(book.count-1,Math.max(0,n));
+function label(i){return i>=book.front?t('Trang ','Page ')+(book.first+i-book.front):i===0?t('Bìa','Cover'):t('Mục lục','Contents')+(book.front===3?(i===1?' · VI':' · EN'):'')}
+function scrollTop(){let y=$('controls').getBoundingClientRect().top;if(y<0||window.scrollY>10||innerWidth<940)$('controls').scrollIntoView({block:'start'});$('view').scrollLeft=0}
+function title(){
+ document.documentElement.lang=en?'en':'vi';document.title=book.title+' · Trần Văn Hoàng';
+ set('lang',t('EN','VI'));set('back',t('← Thư viện','← Library'));$('back').href='cong-trinh.html?lang='+t('vi','en')+'&id='+book.id;
+ set('hat',t('Bản đọc tạp chí','Journal reader'));set('title',book.title);set('authors',book.authors);set('issue',book.issue+' · '+t('tr. ','pp. ')+book.first+'–'+book.last);
+ set('rights',t('Chỉ đọc trên màn hình. Vui lòng dẫn nguồn khi trích dẫn.','For on-screen reading. Please cite the original publication.'));
+ set('credit',en?book.enSource:book.source);
+ if(book.origin){let l=document.createElement('a');l.href=book.origin;l.rel='noreferrer noopener';l.target='_blank';l.textContent=t('Thông tin số báo ↗','Issue record ↗');$('credit').append(' ',l)}
+ $('jump').replaceChildren(...Array.from({length:book.count},(_,i)=>new Option(label(i),String(i))));
+ $('jump').ariaLabel=t('Đến trang','Go to page');set('fit',t('Vừa trang','Fit width'));set('before',t('← Trang trước','← Previous'));set('go',t('Trang sau →','Next page →'));
+ for(const [k,vi,eng] of [['prev','Trang trước','Previous page'],['next','Trang sau','Next page'],['plus','Phóng to','Zoom in'],['minus','Thu nhỏ','Zoom out']])$(k).setAttribute('aria-label',t(vi,eng));
+ $('sections').replaceChildren();
+ for(let i=0;i<=book.front;i++){let b=document.createElement('button');b.textContent=i===book.front?t('Bài viết','Article')+' · '+book.first+'–'+book.last:label(i);b.onclick=()=>display(i,true);$('sections').append(b)}
+}
+function zoom(n){
+ scale=Math.max(1,Math.min(3,Math.round(n*100)/100));set('scale',Math.round(scale*100)+'%');$('minus').disabled=scale<=1;$('plus').disabled=scale>=3;
+ $('page').style.width='min('+Math.round(scale*100)+'%,'+Math.round(870*scale)+'px)'
+}
+function readPage(key,n,value){if(key===id&&Math.abs(n-cur)<=4)cache[n]=value}
+function fail(token){if(token===current){set('state',t('Không mở được trang. Chọn lại trang hoặc kiểm tra kết nối.','Page unavailable. Select the page again or check your connection.'));$('state').hidden=false}}
+function paint(n,token){
+ if(token!==current)return;if(!cache[n])return fail(token);
+ const im=new Image();im.onload=()=>{if(token!==current)return;const c=$('page');c.width=im.naturalWidth;c.height=im.naturalHeight;
+ c.getContext('2d',{alpha:false}).drawImage(im,0,0);c.setAttribute('aria-label',book.title+' · '+label(n));c.hidden=false;$('state').hidden=true};
+ im.onerror=()=>fail(token);im.src='data:image/webp;base64,'+cache[n]
+}
+function display(n,move=false){
+ if(!Number.isFinite(n))n=0;n=clamp(Math.trunc(n));cur=n;const token=++current;
+ $('jump').value=String(cur);set('counter',(cur+1)+' / '+book.count);
+ $('prev').disabled=$('before').disabled=!cur;$('next').disabled=$('go').disabled=cur===book.count-1;
+ Array.from($('sections').children).forEach((b,i)=>b.setAttribute('aria-current',String(i===Math.min(n,book.front))));
+ if(move)scrollTop();$('page').hidden=true;$('state').hidden=false;set('state',t('Đang mở trang…','Opening page…'));
+ for(let i in cache)if(Math.abs(i-n)>4)delete cache[i];
+ if(cache[n])return paint(n,token);
+ const a=document.createElement('script');a.src='ban-in/'+book.id.toLowerCase()+'/'+String(1+3*Math.floor(n/3)).padStart(2,'0')+'.js';
+ a.onload=()=>{a.remove();paint(n,token)};a.onerror=()=>{a.remove();fail(token)};document.head.append(a)
+}
+function redraw(){title();zoom(scale);display(cur)}
+if(book){
+ cur=Number(params.get('p')||1)-1;redraw();$('lang').onclick=()=>{en=!en;redraw()};
+ $('next').onclick=$('go').onclick=()=>display(cur+1,true);$('prev').onclick=$('before').onclick=()=>display(cur-1,true);
+ $('jump').onchange=()=>display(Number($('jump').value),true);$('fit').onclick=()=>zoom(1);$('minus').onclick=()=>zoom(scale-.25);$('plus').onclick=()=>zoom(scale+.25);
+ $('view').addEventListener('contextmenu',e=>e.preventDefault());$('view').ondragstart=()=>false;
+ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&['s','p'].includes(e.key.toLowerCase())){e.preventDefault();return}if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();display(cur+(e.key==='ArrowLeft'?-1:1),true)}});
+ window.addEventListener('beforeprint',()=>{$('page').hidden=true});window.addEventListener('afterprint',()=>{if($('state').hidden)$('page').hidden=false})
+}else{set('title',t('Chọn bài trong thư viện','Choose an article in the library'));$('back').href='cong-trinh.html';set('back',t('← Thư viện','← Library'));document.querySelector('section').hidden=true;$('lang').hidden=true}
+</script></body></html>
