@@ -49,7 +49,7 @@ function link(url,label,dl=false){return '<a href="'+esc(url)+'" '+(dl?'download
 function license(r){
  return !r.license?'':'<p class="venue credit">© PTI 2021 · '+link(r.license,'CC BY 4.0')+' · '+link(r.url,tr('Nguồn ACSIS','ACSIS source'))+'<br>'+tr('Bản đọc có thêm dấu nhận diện. Giấy phép gốc được giữ nguyên.','A watermark was added to this reading copy. The original license applies.')+'</p>';
 }
-function readingLink(id){return (location.protocol==='file:'?'https://jasontranvie.github.io/':'')+'doc.html?id='+encodeURIComponent(id)+'&amp;lang='+lang}
+function readingLink(id){return 'https://vrc-hoang-reader.pages.dev/doc?id='+encodeURIComponent(id)+'&amp;lang='+lang}
 function item(r){
  const id=esc(r.id),checked=selected.has(r.id),pending=r.group==='review',open=expanded.has(r.id)||pinned===r.id&&!expanded.has('closed');
  const alt=tr(r.viTitle,r.enTitle), showAlt=alt&&alt!==r.title&&(/[à-ỹĐđ]/i.test(r.title)!==(lang==='vi'));
